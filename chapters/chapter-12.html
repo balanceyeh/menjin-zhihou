@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第12章 筆錄｜門禁之後</title>
+<meta name="description" content="《門禁之後》——商戰懸疑＋愛情，連載中。作者：資深年輕男孩。">
+
+<style>
+:root{--bg:#14110d;--panel:#1d1913;--panel2:#241f18;--text:#e9e1d2;--muted:#a99e86;
+--line:#3a3226;--gold:#d4a24e;--gold2:#b98a3c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Noto Serif TC","Songti TC",Georgia,serif;
+line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:var(--text)}
+.topbar .brand{font-weight:700;letter-spacing:.15em}
+.topbar .brand span{color:var(--gold)}
+/* hero */
+.hero{display:flex;gap:36px;padding:44px 0 30px;flex-wrap:wrap}
+.cover{width:250px;flex:0 0 auto}
+.cover img{width:100%;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:block}
+.hero-text{flex:1;min-width:280px}
+.hero-text h1{font-size:42px;letter-spacing:.08em;line-height:1.3;margin:6px 0 4px}
+.hero-text .author{color:var(--muted);font-size:17px;margin-bottom:14px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;
+padding:2px 12px;font-size:13px;margin-right:8px;letter-spacing:.1em}
+.badge.solid{background:var(--gold);color:#171207;font-weight:700}
+.stats{color:var(--muted);font-size:15px;margin:14px 0}
+.synopsis{font-size:17px;margin:16px 0 22px;color:#ddd2ba}
+.notice{background:var(--panel);border:1px solid var(--gold);border-radius:8px;
+padding:12px 16px;font-size:15px;line-height:1.8;margin:0 0 8px;color:#ddd2ba}
+.notice b{color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:#171207;font-weight:700;padding:11px 26px;
+border-radius:6px;font-size:17px;letter-spacing:.05em}
+.btn:hover{background:var(--gold2);text-decoration:none}
+/* chapters */
+.section{padding:26px 0 10px}
+.section h2{font-size:22px;letter-spacing:.2em;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.chapter{display:flex;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.chapter:hover{background:var(--panel)}
+.chapter .num{color:var(--gold);font-size:15px;min-width:34px;text-align:right;font-family:Georgia,serif}
+.chapter .body{flex:1}
+.chapter .title{font-size:18px;font-weight:700}
+.chapter .title a{color:var(--text)}
+.chapter .title a:hover{color:var(--gold)}
+.chapter .desc{color:var(--muted);font-size:14.5px;line-height:1.7;margin-top:2px}
+.chapter .wc{color:var(--muted);font-size:13px;white-space:nowrap}
+.chapter.coming{opacity:.55}
+.chapter.coming .title{color:var(--muted)}
+.chapter.coming:hover{background:transparent}
+.chapter .soon{color:var(--gold);font-size:13px;white-space:nowrap}
+/* chapter page */
+.chapter-head{text-align:center;padding:38px 0 8px}
+.chapter-head .kicker{color:var(--gold);letter-spacing:.3em;font-size:14px}
+.chapter-head h1{font-size:30px;margin:8px 0 4px;letter-spacing:.06em}
+.chapter-head .meta{color:var(--muted);font-size:14px}
+.epigraph{border-left:3px solid var(--gold);margin:26px 0 6px;padding:6px 0 6px 18px;
+color:#cfc3a8;font-size:17px;line-height:1.9}
+.content{padding:26px 0 10px;font-size:18px}
+.content p{margin:0 0 1.4em;text-indent:2em}
+.content h2{font-size:20px;margin:1.6em 0 .8em;text-indent:0}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:22px 0 40px;flex-wrap:wrap}
+.pager a{border:1px solid var(--line);border-radius:6px;padding:10px 18px;color:var(--text);font-size:15px}
+.pager a:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
+.pager .disabled{color:#5c5344;border-color:#2c261c;cursor:default}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px;line-height:1.8}
+/* reader tools */
+.reader-tools{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--panel);
+border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:22px 0 4px;position:sticky;top:0;z-index:10}
+.tool-group{display:flex;gap:8px;align-items:center}
+.tool-label{color:var(--muted);font-size:14px;letter-spacing:.1em}
+.reader-tools button{font-family:inherit;font-size:15px;background:var(--panel2);color:var(--text);
+border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+.reader-tools button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.reader-tools button:disabled{opacity:.4;cursor:default}
+.reader-tools button.active{background:var(--gold);color:#171207;border-color:var(--gold)}
+.reader-tools select{font-family:inherit;font-size:15px;background:var(--panel2);color:var(--text);
+border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+#fontSizeLabel{font-size:14px;color:var(--muted);min-width:44px;text-align:center}
+.read-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.content p.reading{background:rgba(212,162,78,.14);border-radius:4px}
+@media(max-width:640px){.hero-text h1{font-size:34px}.cover{width:190px}.content{font-size:17px}
+.chapter .desc{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../index.html">門禁<span>之後</span></a>
+<a href="../index.html">目錄</a>
+</div></div>
+<div class="wrap">
+<div class="chapter-head">
+<div class="kicker">第 12 章 / 預計 20 章 · 連載中</div>
+<h1>筆錄</h1>
+<div class="meta">約 6,678 字 · 作者：資深年輕男孩</div>
+</div>
+<div class="reader-tools">
+<div class="tool-group">
+<span class="tool-label">字體</span>
+<button id="fontMinus" type="button">A-</button>
+<span id="fontSizeLabel">18px</span>
+<button id="fontPlus" type="button">A+</button>
+</div>
+<div class="tool-group">
+<span class="tool-label">朗讀</span>
+<button id="playBtn" type="button">▶ 朗讀本章</button>
+<button id="stopBtn" type="button" disabled>■ 停止</button>
+<select id="rateSel" aria-label="朗讀語速">
+<option value="0.8">0.8x</option>
+<option value="1" selected>1.0x</option>
+<option value="1.2">1.2x</option>
+<option value="1.5">1.5x</option>
+</select>
+</div>
+</div>
+<p class="read-note" id="readNote">朗讀使用你裝置內建的中文語音，聲音依手機／電腦而定；字體大小會自動記住。</p>
+<div class="epigraph">那兩頁紙放在餐桌上四天。她沒有收進抽屜，也沒有拿去碎紙機，每次經過都看得到。第四天早上，她拿起鋼筆。</div>
+<div class="content">
+<p>林守正把傳票攤在餐桌上，旁邊是筆電，螢幕上開著法律扶助基金會的網頁。</p>
+<p>晚上十一點，大里這條巷子已經很安靜了，只有對面二樓的人家還在看電視，聲音從窗縫裡漏過來。他把網頁上的申請條件一條一條讀完：被告、刑事案件、經濟條件審查。存摺他拿出來看過，帳戶裡十二萬多，月收入從這個月開始是零。他符合。</p>
+<p>網頁最下面一行小字寫著：已收受傳票、開庭在即之案件，得申請緊急審查。</p>
+<p>他看了一眼傳票上的日期。四月十九日，禮拜一，上午九點半。今天是禮拜四，中間隔著一個週末，真正能辦事的只有明天一天。</p>
+<p>他把申請表下載下來，填到「案情概述」那一欄，停住了。</p>
+<p>案情是什麼？四月二號凌晨，他跟許總開車進鼎衡大樓的 B2，刷她的卡進 B1，用一把從總務處拿出來的鑰匙開弱電室，用出廠預設的維護密碼登入控制器，匯出一萬筆紀錄。這是案情。寫下去，就不只是他一個人的案情。</p>
+<p>他在那一欄寫：涉嫌未經授權登入門禁控制器。其他的，等見到律師再講。</p>
+<p>四月十六日，禮拜五，早上八點，七期三十二樓。</p>
+<p>宋芷涵把一份文件放在餐桌上，推到許晏清面前。</p>
+<p>兩頁，A4，最上面印著鼎衡精機的標誌。標題是：本公司就前派駐保全人員涉案一事之聲明。</p>
+<p>許晏清沒有馬上拿起來。她先看宋芷涵。宋芷涵今天穿得很整齊，頭髮梳好了，扣子也沒有扣錯，看得出來昨天晚上回去以後睡了幾個小時，起床又把這兩頁改過一遍。</p>
+<p>「妳先看。」宋芷涵說。</p>
+<p>她拿起來看。</p>
+<p>第一段是事實：本公司鼎衡大樓之門禁系統由安峻保全股份有限公司管理維護，四月二日凌晨，該系統之控制器遭人以維護密碼登入。第二段是重點：</p>
+<p>「經查，前派駐本大樓之保全人員林守正先生，係自行進入本大樓 B1 弱電室，並自行登入門禁控制器。本公司總經理對該保全人員之行為事前並不知情。本公司尊重司法，將全力配合調查。」</p>
+<p>她讀了兩次，把紙放回桌上。</p>
+<p>「我們的理由是這樣。」宋芷涵說，「檢察官要聲押妳，理由是湮滅證據之虞。他手上兩件事：錄音在妳打開董事長室那天被發現不見，四月二號凌晨妳的卡又進了弱電室。這兩件事連在一起，就是一個總經理帶人去動證據。只要把第二件事從妳身上拿掉，第一件事就只剩下一個時間上的巧合。巧合不夠聲押。」</p>
+<p>「從我身上拿掉，就是放到他身上。」</p>
+<p>「他本來就在那件事裡。」宋芷涵說，「安峻昨天下午發了新聞稿，說已經對前派駐人員提出告訴。檢察官手上有他，也有妳。我們只是讓檢察官知道，這件事比較像是他一個人做的。」</p>
+<p>「這件事不是他一個人做的。」</p>
+<p>「我知道。」宋芷涵說，「晏清，法律不管妳覺得公不公平，只管誰簽了什麼。妳被羈押，六月十八日就結束了。」</p>
+<p>許晏清看著窗外。早上的七期很亮，對面大樓的玻璃帷幕反著光，一格一格。</p>
+<p>她算得很快，快到她自己都有點討厭。</p>
+<p>她被羈押，最少兩個月。兩個月後是六月中，股東會已經開完了。二叔跟常立衡拿到經營權，常立衡要的是把鼎衡智控切出去，二叔要的是那塊地，這兩件事不會互相妨礙。大里廠四百二十個人，二叔說暫緩關廠，可是常立衡不會讓一間虧錢的老廠活過年底。南屯新廠一千多個人，聯貸三十億，經營權變動條款一觸發，銀行團抽銀根，新廠蓋到一半停工。</p>
+<p>她不被羈押。她還是董事，還能徵求委託書，還能在六月十八日站在 B1 的國際會議廳裡。</p>
+<p>林守正一個人。妨害電腦使用，初犯，有正當理由的話，最重也就是緩起訴或易科罰金。他會丟掉安峻的工作。他已經被停職，遲早要丟掉。</p>
+<p>一千四百多個人，比一個人。</p>
+<p>她知道這樣算是錯的。她也知道這樣算出來的答案是對的。</p>
+<p>「我不簽。」她說。</p>
+<p>宋芷涵看著她。</p>
+<p>「現在不簽。」許晏清說，「放著。」</p>
+<p>「聲明要在妳四月二十日進地檢署以前發出去，才有用。」宋芷涵說，「最晚禮拜二早上九點。妳還有四天。」</p>
+<p>宋芷涵走了。那兩頁紙放在餐桌上，許晏清沒有收進抽屜，也沒有拿去碎紙機。她讓它就放在那裡，每次經過餐桌都看得到。</p>
+<p>同一天下午三點，林守正在法律扶助基金會台中分會的櫃台交了申請書。</p>
+<p>櫃台的志工是一個退休的阿姨，看了一眼傳票上的日期，說：「禮拜一喔？那我幫你送急件。」</p>
+<p>五點多，一個陌生號碼打來。</p>
+<p>「林守正先生嗎？我是田書豪，律師，基金會剛剛把你的案子派給我。」對方的聲音很年輕，講話很快，「你的傳票是禮拜一早上九點半，我們最好明天見一面。禮拜六可以嗎？」</p>
+<p>「可以。」</p>
+<p>「明天早上十點，我事務所樓下有一間咖啡店。」田書豪說，「你把傳票、你手上所有的資料都帶來。還有，林先生，在見到我以前，不要跟任何人談這件事，包括許晏清。」</p>
+<p>四月十七日，禮拜六，早上十點，西區一條小巷子裡的咖啡店。</p>
+<p>田書豪三十五歲，戴一副細框眼鏡，西裝外套搭牛仔褲，桌上放著一台筆電和一疊剛印出來的判決。他聽林守正從四月一號講起，一路講到四月二號凌晨匯出完成，中間只打斷過兩次，一次問鑰匙是從哪裡來的，一次問密碼是誰輸入的。</p>
+<p>「鑰匙是她從總務處的鑰匙櫃拿出來的，用她的卡開的櫃子。」林守正說，「密碼是我輸入的。出廠預設的維護密碼，安峻從來沒有改過。」</p>
+<p>田書豪在筆電上打字，打完，把螢幕轉過去一點。</p>
+<p>「我跟你講三條路。」田書豪說，「第一條，你什麼都不講。被告有緘默權，你可以每一題都說依法保持沉默。檢察官手上有刷卡紀錄、有安峻的告訴狀，他還是可以起訴你，但你不會多給他任何東西。」</p>
+<p>「第二條？」</p>
+<p>「照實講。你們兩個一起進去，她開門，你登入。」田書豪說，「這樣你講的每一句都是真的，可是她就變成共犯，而且是主導的那一個。她是總經理，你是被調走的保全，檢察官會說是她叫你去的。她現在是交保，檢察官如果再查到什麼，下一步就可能聲押，你的筆錄會變成聲押她最好的理由。」</p>
+<p>林守正看著桌上那杯冰咖啡，杯子外面的水珠一直往下流。</p>
+<p>「第三條。」他說。</p>
+<p>田書豪停了一下。</p>
+<p>「第三條是你說你自己去的，她不知道。」田書豪說，「我不建議。我是你的律師，我只替你一個人的利益想。你一個人扛，罪名是一樣的，只是她沒事。你沒有多拿到任何東西。」</p>
+<p>「我知道。」</p>
+<p>「林先生，」田書豪說，「你以前是刑警。你應該比我更清楚，筆錄上簽了名的東西，以後要改是什麼代價。」</p>
+<p>林守正把咖啡喝完，站起來，跟田書豪握了一下手。</p>
+<p>「禮拜一早上，我九點在地檢署門口等你。」</p>
+<p>晚上九點，七期。</p>
+<p>物業的警衛認得他了，打了內線，講了兩句，替他刷電梯。電梯門打開，三十二樓那扇門已經開著，她站在門口，穿一件深藍色的針織衫，沒有化妝。</p>
+<p>「我收到傳票了。」他說，「禮拜一。」</p>
+<p>「我知道。安峻發了新聞稿。」她讓開，「進來。」</p>
+<p>他走進客廳。上一次他站在這裡，是五天前調查官按門鈴的那個早上。落地窗外面是七期的夜景，大肚山上的燈一顆一顆亮著。</p>
+<p>餐桌上放著兩頁紙。</p>
+<p>他沒有要看，可是那兩頁紙就放在燈底下，標題那一行字很大。他走過去，站在餐桌旁邊，讀了第一頁。</p>
+<p>讀到第二段，他停下來。</p>
+<p>「林守正先生，係自行進入本大樓 B1 弱電室……本公司總經理對該保全人員之行為事前並不知情。」</p>
+<p>他把那一段讀完，又從頭讀了一次，然後轉過頭看她。</p>
+<p>她沒有把紙收起來，也沒有解釋。她站在客廳中間，跟他隔著一張沙發。</p>
+<p>「妳要簽嗎？」他問。</p>
+<p>這是一個很簡單的問題。她可以說不會，說這只是宋芷涵的草稿，說她只是放著。她說過很多次一半的話，再說一次也不難。</p>
+<p>「我在考慮。」她說。</p>
+<p>林守正看著她很久。</p>
+<p>他想起那天晚上，她說完母親的事以後停的那三秒。現在她沒有停。她看著他，回答得很快，也很清楚，好像這三個字她已經在心裡講過很多遍，就等他來問。</p>
+<p>這一次她沒有算，或者說，她算完了，把答案直接交給他。</p>
+<p>他發現自己不生氣。他以為自己會生氣。他在曾國威的熱炒店裡、在松柏空掉的那張床前面、在鼎衡大廳看到 P-02 的時候，都生過氣。現在他站在她的餐桌旁邊，讀到自己的名字被寫成一個「自行進入」的人，他心裡只有一件事很清楚：她說的是實話。她在考慮。</p>
+<p>八年前，分局的樓梯間，他也是這樣站著。所有人都在考慮，只是沒有人跟他講。</p>
+<p>「妳不用簽。」他說，「我自己去說。」</p>
+<p>許晏清聽到這句話，第一個反應是鬆了一口氣。</p>
+<p>她恨自己這個反應。</p>
+<p>他說「我自己去說」，意思是禮拜一早上他會坐在檢察官面前，說那天晚上是他一個人進去的，說她不知情。他說了，她就不用簽這兩頁紙；他說了，這兩頁紙就只是在描述一件已經發生的事。</p>
+<p>她應該說不行。她應該說，那天晚上是我開的門，是我拿的鑰匙，是我打電話叫你回來的。她應該說，你不能替我說謊，你這輩子就是因為不肯說謊才變成現在這個樣子。</p>
+<p>她張開嘴。她想到四百二十個人、一千多個人、聯貸三十億、六月十八日。</p>
+<p>「你想清楚了？」她說。</p>
+<p>說出口的是這一句。她聽見自己的聲音，很平，像在會議室裡確認一個數字。</p>
+<p>「想清楚了。」他說。</p>
+<p>他沒有坐下，也沒有再多說什麼。他走到門口，自己開門，回頭看了她一眼。</p>
+<p>「許總，」他說，「早點睡。」</p>
+<p>門關上。她站在客廳裡，聽見電梯下樓的聲音，從三十二樓一路往下，越來越遠。</p>
+<p>她沒有阻止他。</p>
+<p>四月十八日，禮拜天，下午兩點，北屯晴園長照中心。</p>
+<p>林守正推著父親在頂樓的空中花園繞圈。今天天氣好，玻璃圍欄外面看得到大坑那一帶的山，一層一層，綠得很深。這一層樓的保全認得他了，看到他會點頭。</p>
+<p>「阿正仔，」父親說，「你今仔日哪會無穿制服？」</p>
+<p>「今仔日放假。」</p>
+<p>「放假好。」父親說，「頭家講，做人愛老實，做穡愛認真。你佇頭家遐，愛老實。」</p>
+<p>他推著輪椅，沒有接話。</p>
+<p>繞到第三圈，父親睡著了，頭歪在一邊。他把輪椅推到樹蔭下，蹲下來替父親把毯子拉好。父親左手放在膝蓋上，食指和中指的地方空著。</p>
+<p>做人愛老實。</p>
+<p>他坐在旁邊的長椅上，拿出巡邏筆記，翻到最後寫字的那一頁：四月十四日，永昇工單。後面是空白。他想寫明天的事，寫了一個日期，四月十九日，就停住了。</p>
+<p>明天的事，不能寫。寫下來的，以後都會被拿出來看。</p>
+<p>他把筆記闔上，放回口袋。</p>
+<p>四月十九日，禮拜一，早上九點半，台中地檢署。</p>
+<p>偵查庭在三樓，門口的長椅上坐著四、五個人，有人在看手機，有人低著頭。田書豪九點就到了，在地檢署門口等他，跟他講了最後一次：「你隨時可以改主意。進去以前可以，進去以後也可以，只要你還沒有簽名。」</p>
+<p>九點四十分，法警叫他的名字。</p>
+<p>偵查庭不大，前面一張高一點的桌子，坐著檢察官，旁邊是書記官，面前一台電腦。檢察官三十多歲，戴眼鏡，田書豪在門口跟他提過，這一股承辦的案子，就是許總禮拜二要來的那個案子。林守正在被告席坐下，田書豪坐在他旁邊。</p>
+<p>檢察官先告知權利：可以保持緘默，可以選任辯護人，可以請求調查有利的證據。他說知道。</p>
+<p>「四月二日凌晨零點十五分，許晏清的總裁卡刷了鼎衡大樓的 B2 和 B1 樓梯門，零點十七分刷了 B1 弱電室。零點十九分，有人用維護模式登入 14F-A3 控制器。」檢察官說，「那個人是不是你？」</p>
+<p>「是我。」</p>
+<p>「你怎麼進去的？」</p>
+<p>「刷許總的卡。」林守正說，「卡是我從她車上拿的，弱電室的鑰匙是我自己到總務處拿的。我沒有告訴她，她不知道。」</p>
+<p>「她知道你要登入控制器嗎？」</p>
+<p>田書豪在桌子底下碰了一下他的手肘。</p>
+<p>林守正看著檢察官。他在偵查隊九年，坐過這張桌子的另一邊很多次。他知道檢察官在等什麼，知道書記官的手指停在鍵盤上，等他下一句話，等那一句話被打成字，印出來，讓他簽名。</p>
+<p>八年前，督察室裡，有人叫他把一句話改掉。不是改成假的，只是改得模糊一點：「我不確定當時聽到的是不是曾國威的聲音。」改了，他就可以留在分局，可以繼續跟所有人一起在樓梯間抽菸。他沒有改。</p>
+<p>剛才那一句已經是假的。現在他要說的這一句，不是改得模糊一點，是假得更徹底。</p>
+<p>「是我一個人進去的。」他說，「許總不知情。」</p>
+<p>書記官的手指動了。鍵盤的聲音很輕，一個字一個字。</p>
+<p>檢察官看了他一會兒，問：「你一個被調走的保全，為什麼要冒這個險？」</p>
+<p>「因為二月二十六日那天晚上是我的班。」林守正說，「伺服器上寫的是我的卡開了檔案室。我想知道是誰。」</p>
+<p>這一句是真的。他說得很清楚。</p>
+<p>檢察官又問了二十分鐘：密碼從哪裡知道的，紀錄匯出到哪裡，隨身碟交給了誰。他說隨身碟後來交給許總保管，她不知道裡面是什麼。這也是假的。第一句謊說出口以後，後面的就容易了。</p>
+<p>十點二十五分，書記官把筆錄印出來，四頁，交給他看。</p>
+<p>他從第一頁讀到最後一頁。每一個問題，每一個回答，跟他說的一個字都不差。第三頁中間那一行：「答：是我一個人進去的。許總不知情。」</p>
+<p>他拿起筆，在每一頁的下面簽名，按指印。他的手很穩，簽得跟八年來在每一本巡邏筆記上簽的一樣。</p>
+<p>走出地檢署，田書豪跟他說了幾句，大概是檢察官這幾天會決定要不要起訴，有消息會通知他。他說好。田書豪走了。</p>
+<p>他站在地檢署門口的台階上，從夾克口袋裡拿出那本巡邏筆記，翻開。第十九本，最後寫字的那一頁，四月十四日。</p>
+<p>他看了一眼，又把它放回口袋。</p>
+<p>手機在口袋裡震了一下。是證券公司的推播：您的交割款項已扣款完成。他沒有點開。</p>
+<p>下午一點，他在大里的一間麵店吃午飯，手機又響了。</p>
+<p>「林守正先生嗎？這裡是安峻保全總公司人事部。」對方是一個女人，聲音很客氣，像在唸稿，「公司內部調查已經確認，您在四月二日凌晨使用維護密碼登入客戶的門禁設備，違反工作規則情節重大。依照勞動基準法第十二條，公司決定終止與您的勞動契約，即日生效。相關的文件會寄到您登記的地址。請問您有什麼問題嗎？」</p>
+<p>他想問，停職的時候說等調查結果，為什麼偏偏是今天。他沒有問。今天是他第一次以被告身分到庭的日子，安峻是告訴人，告訴人知道開庭時間。</p>
+<p>「沒有問題。」他說。</p>
+<p>麵吃完，他看到吳俊凱傳來的訊息，一連三則：</p>
+<p>「正哥，公司今天在群組公告你被開除了。」</p>
+<p>「主任在群組說，你入侵客戶系統，叫大家以後不要跟你聯絡。」</p>
+<p>「正哥，對不起。」</p>
+<p>他沒有回。他把訊息往上滑，滑到三月，吳俊凱第一次跟他說「正哥，我真的不知道會這樣」的那幾天。</p>
+<p>晚上，他打給一個以前在偵查隊的學弟。學弟現在在一間物流公司當倉管主任，聽完他的話，安靜了一下，說：「哥，物流倉的早班你做不做？理貨、搬箱子，禮拜三開始，早上五點半要到。不用穿制服，也沒有人會問你以前做什麼。」</p>
+<p>「做。」他說。</p>
+<p>四月二十日，禮拜二，早上八點，七期三十二樓。</p>
+<p>宋芷涵沒有坐下。她把一份文件放在餐桌上，跟四天前放在同一個位置。還是那兩頁，最上面的日期改成了今天。</p>
+<p>「林守正昨天去了地檢署。」宋芷涵說，「他的律師是法扶的，田書豪，我昨天下午打過去，田律師一個字都不講。安峻昨天下午發了第二份新聞稿，說已經跟他終止勞動契約。他在偵查庭裡說了什麼，我們不知道。」</p>
+<p>許晏清看著那兩頁紙。</p>
+<p>「他說他會自己去說。」</p>
+<p>「那就照他說的。」宋芷涵說，「九點以前要發，十點妳就要坐在檢察官面前。」</p>
+<p>許晏清拿起鋼筆。</p>
+<p>她想到四天前她說「放著」，想到三天前他站在這張餐桌旁邊，讀完第二段，問她「妳要簽嗎」。她說她在考慮。他說妳不用簽。</p>
+<p>可是她現在要簽。她不知道他昨天到底說了什麼，她還是要簽。他說的是他一個人的筆錄，她簽的是公司的聲明。他的那一句只在地檢署的卷宗裡，她的這一份會出現在每一家新聞網站上，會出現在委託書徵求的時候每一個股東的手機上，會出現在大里廠每一個老員工的 LINE 群組裡。</p>
+<p>本公司總經理對該保全人員之行為事前並不知情。</p>
+<p>她在第二頁的最下面簽名。許晏清，三個字，簽得很快，跟她簽過的每一份合約一樣。</p>
+<p>宋芷涵把簽好的聲明收進公事包，準備送去公司發出，看了一眼時間：「八點十二分。走吧。」</p>
+<p>十點，台中地檢署三樓。</p>
+<p>同一間偵查庭，同一個檢察官。許晏清坐在被告席，宋芷涵坐在旁邊。</p>
+<p>檢察官問的跟上次差不多：八月十二日的董事會，冠豐的鑑價報告，錄音，四月二日早上她打開董事長室。她答的也跟上次一樣：時間，事實，不答感受。</p>
+<p>然後檢察官從卷宗裡抽出一份筆錄，翻到第三頁，請書記官遞給她。</p>
+<p>「同案被告林守正昨天在本署的陳述。」檢察官說，「請妳看一下中間那一行。」</p>
+<p>她低頭看。</p>
+<p>「答：是我一個人進去的。許總不知情。」</p>
+<p>下面是他的簽名。林守正，三個字，筆畫很穩，一筆一筆壓在紙上。</p>
+<p>「許小姐，」檢察官說，「林守正說的，是不是事實？」</p>
+<p>許晏清把筆錄放下。</p>
+<p>她可以說不是。她可以說，那天晚上是我開的門，是我拿的鑰匙。她說了，今天就會被聲押，八點十二分簽下、準備發出的那份聲明就變成一份假聲明，他昨天簽的那份筆錄也一起變成廢紙。</p>
+<p>「這部分，」她說，「我依法保持沉默。」</p>
+<p>檢察官看了她很久，在卷宗上寫了幾個字。</p>
+<p>十一點四十分，訊問結束。檢察官諭知：維持原交保條件，不另聲請羈押。</p>
+<p>回七期的車上，宋芷涵一直在講電話。掛掉最後一通，她把手機放在大腿上，跟許晏清說了今天的結果。</p>
+<p>「不聲押，原交保條件。」宋芷涵說，「代價是控制器那一萬筆紀錄。林守正在筆錄裡說是他自己用維護密碼登入匯出的，檢察官會把那份紀錄定位成他個人違法取得的東西。以後就算我們想拿出來證明 V-11，法院也很難採。」</p>
+<p>「所以那份紀錄沒有用了。」</p>
+<p>「證據價值歸零。」宋芷涵說，「妳拿回自由，換掉了妳手上最好的一樣東西。」</p>
+<p>許晏清看著窗外。今天是四月二十日，停止過戶的第一天。從今天開始，股東名簿凍結，誰手上有幾股，到六月十八日以前都不會再變。</p>
+<p>離股東常會，五十九天。</p>
+<p>晚上九點，宋芷涵又來了一次，帶著一個牛皮紙袋。</p>
+<p>「聲明的媒體反應，跟委託書徵求的時程表。」宋芷涵說，「還有，安峻那邊確定了，他被正式解雇，業界都在傳他入侵客戶系統。以後應該沒有保全公司會用他。」</p>
+<p>許晏清接過紙袋，沒有打開。</p>
+<p>宋芷涵走到門口，換鞋的時候，好像想到什麼，隨口說了一句：</p>
+<p>「對了，他八年前就是因為出面作證、不肯改口，才離開警界的，妳知道吧？我聽說那時候整個分局沒有人跟他講話。這次他倒是改了。」</p>
+<p>宋芷涵說完，開門走了。</p>
+<p>許晏清站在玄關。</p>
+<p>她知道。宋芷涵替她找來的那三張新聞列印，她讀過不只一次：「本案關鍵證詞來自同隊一名林姓刑警，該名刑警事後亦已離職。」她知道他為什麼離開分局，知道他為什麼八年沒升過組長以上，知道他為什麼什麼都記、什麼都留。</p>
+<p>她也知道，他昨天簽的那份筆錄，是他這輩子簽過的第一份假的東西。</p>
+<p>是為了她。</p>
+<p>她簽的那兩頁，是為了一千四百多個人。她一直這樣跟自己說。</p>
+<p>她走到玄關的櫃子前面，拿起車鑰匙。</p>
+</div>
+<div class="pager">
+<a href="chapter-11.html">← 上一章</a>
+<a href="../index.html">回目錄</a>
+<a href="chapter-13.html">下一章 →</a>
+</div>
+</div>
+<script>
+(function(){
+  var content = document.querySelector('.content');
+  var KEY = 'menjin-zhihou-font-size';
+  var MIN = 16, MAX = 26, STEP = 2, DEF = 18;
+  var size = parseInt(localStorage.getItem(KEY) || String(DEF), 10);
+  if (isNaN(size) || size < MIN || size > MAX) size = DEF;
+  var label = document.getElementById('fontSizeLabel');
+  function applySize(){
+    content.style.fontSize = size + 'px';
+    label.textContent = size + 'px';
+    document.getElementById('fontMinus').disabled = size <= MIN;
+    document.getElementById('fontPlus').disabled = size >= MAX;
+  }
+  document.getElementById('fontMinus').addEventListener('click', function(){
+    size = Math.max(MIN, size - STEP); localStorage.setItem(KEY, String(size)); applySize();
+  });
+  document.getElementById('fontPlus').addEventListener('click', function(){
+    size = Math.min(MAX, size + STEP); localStorage.setItem(KEY, String(size)); applySize();
+  });
+  applySize();
+
+  // ---- read aloud (Web Speech API, uses the device's own Chinese voice) ----
+  var synth = window.speechSynthesis;
+  var playBtn = document.getElementById('playBtn');
+  var stopBtn = document.getElementById('stopBtn');
+  var rateSel = document.getElementById('rateSel');
+  var note = document.getElementById('readNote');
+  if (!synth) {
+    playBtn.disabled = true;
+    note.textContent = '你的瀏覽器不支援朗讀功能，請改用 Chrome、Edge 或 Safari 試試。';
+    return;
+  }
+  var paras = Array.prototype.slice.call(content.querySelectorAll('p'));
+  var idx = 0, playing = false, paused = false;
+  function pickVoice(){
+    var vs = synth.getVoices();
+    function norm(v){ return (v.lang || '').toLowerCase().replace('_', '-'); }
+    return vs.find(function(v){ return norm(v).indexOf('zh-tw') === 0; })
+        || vs.find(function(v){ return norm(v).indexOf('zh-hk') === 0; })
+        || vs.find(function(v){ return norm(v).indexOf('zh') === 0; })
+        || null;
+  }
+  function mark(i, on){ if (paras[i]) paras[i].classList.toggle('reading', !!on); }
+  function setUI(){
+    playBtn.textContent = playing ? (paused ? '▶ 繼續' : '⏸ 暫停') : '▶ 朗讀本章';
+    playBtn.classList.toggle('active', playing && !paused);
+    stopBtn.disabled = !playing;
+  }
+  function speak(i){
+    if (!playing) return;
+    if (i >= paras.length) { stopAll(); return; }
+    idx = i;
+    var u = new SpeechSynthesisUtterance(paras[i].textContent);
+    var v = pickVoice(); if (v) u.voice = v;
+    u.lang = 'zh-TW';
+    u.rate = parseFloat(rateSel.value);
+    u.onend = function(){ mark(i, false); if (playing) speak(i + 1); };
+    u.onerror = function(){ mark(i, false); if (playing) speak(i + 1); };
+    mark(i, true);
+    synth.speak(u);
+  }
+  function stopAll(){
+    playing = false; paused = false;
+    synth.cancel();
+    paras.forEach(function(p){ p.classList.remove('reading'); });
+    idx = 0; setUI();
+  }
+  playBtn.addEventListener('click', function(){
+    if (!playing) {
+      playing = true; paused = false;
+      if (synth.paused) synth.resume();
+      setUI(); speak(idx);
+    } else if (!paused) {
+      paused = true; synth.pause(); setUI();
+    } else {
+      paused = false; synth.resume(); setUI();
+    }
+  });
+  stopBtn.addEventListener('click', stopAll);
+  rateSel.addEventListener('change', function(){
+    if (playing) { var cur = idx; synth.cancel(); paras.forEach(function(p){ p.classList.remove('reading'); }); speak(cur); }
+  });
+  if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', function(){});
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<footer><div class="wrap">《{TITLE}》作者：{AUTHOR}｜本書所有公司、機構、地名與人物均為虛構，如有雷同純屬巧合。</div></footer>
+
+</body>
+</html>

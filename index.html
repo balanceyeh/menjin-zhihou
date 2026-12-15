@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>門禁之後｜門禁之後</title>
+<meta name="description" content="《門禁之後》——商戰懸疑＋愛情，連載中。作者：資深年輕男孩。">
+
+<style>
+:root{--bg:#14110d;--panel:#1d1913;--panel2:#241f18;--text:#e9e1d2;--muted:#a99e86;
+--line:#3a3226;--gold:#d4a24e;--gold2:#b98a3c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Noto Serif TC","Songti TC",Georgia,serif;
+line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:var(--text)}
+.topbar .brand{font-weight:700;letter-spacing:.15em}
+.topbar .brand span{color:var(--gold)}
+/* hero */
+.hero{display:flex;gap:36px;padding:44px 0 30px;flex-wrap:wrap}
+.cover{width:250px;flex:0 0 auto}
+.cover img{width:100%;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:block}
+.hero-text{flex:1;min-width:280px}
+.hero-text h1{font-size:42px;letter-spacing:.08em;line-height:1.3;margin:6px 0 4px}
+.hero-text .author{color:var(--muted);font-size:17px;margin-bottom:14px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;
+padding:2px 12px;font-size:13px;margin-right:8px;letter-spacing:.1em}
+.badge.solid{background:var(--gold);color:#171207;font-weight:700}
+.stats{color:var(--muted);font-size:15px;margin:14px 0}
+.synopsis{font-size:17px;margin:16px 0 22px;color:#ddd2ba}
+.notice{background:var(--panel);border:1px solid var(--gold);border-radius:8px;
+padding:12px 16px;font-size:15px;line-height:1.8;margin:0 0 8px;color:#ddd2ba}
+.notice b{color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:#171207;font-weight:700;padding:11px 26px;
+border-radius:6px;font-size:17px;letter-spacing:.05em}
+.btn:hover{background:var(--gold2);text-decoration:none}
+/* chapters */
+.section{padding:26px 0 10px}
+.section h2{font-size:22px;letter-spacing:.2em;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.chapter{display:flex;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.chapter:hover{background:var(--panel)}
+.chapter .num{color:var(--gold);font-size:15px;min-width:34px;text-align:right;font-family:Georgia,serif}
+.chapter .body{flex:1}
+.chapter .title{font-size:18px;font-weight:700}
+.chapter .title a{color:var(--text)}
+.chapter .title a:hover{color:var(--gold)}
+.chapter .desc{color:var(--muted);font-size:14.5px;line-height:1.7;margin-top:2px}
+.chapter .wc{color:var(--muted);font-size:13px;white-space:nowrap}
+.chapter.coming{opacity:.55}
+.chapter.coming .title{color:var(--muted)}
+.chapter.coming:hover{background:transparent}
+.chapter .soon{color:var(--gold);font-size:13px;white-space:nowrap}
+/* chapter page */
+.chapter-head{text-align:center;padding:38px 0 8px}
+.chapter-head .kicker{color:var(--gold);letter-spacing:.3em;font-size:14px}
+.chapter-head h1{font-size:30px;margin:8px 0 4px;letter-spacing:.06em}
+.chapter-head .meta{color:var(--muted);font-size:14px}
+.epigraph{border-left:3px solid var(--gold);margin:26px 0 6px;padding:6px 0 6px 18px;
+color:#cfc3a8;font-size:17px;line-height:1.9}
+.content{padding:26px 0 10px;font-size:18px}
+.content p{margin:0 0 1.4em;text-indent:2em}
+.content h2{font-size:20px;margin:1.6em 0 .8em;text-indent:0}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:22px 0 40px;flex-wrap:wrap}
+.pager a{border:1px solid var(--line);border-radius:6px;padding:10px 18px;color:var(--text);font-size:15px}
+.pager a:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
+.pager .disabled{color:#5c5344;border-color:#2c261c;cursor:default}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px;line-height:1.8}
+/* reader tools */
+.reader-tools{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--panel);
+border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:22px 0 4px;position:sticky;top:0;z-index:10}
+.tool-group{display:flex;gap:8px;align-items:center}
+.tool-label{color:var(--muted);font-size:14px;letter-spacing:.1em}
+.reader-tools button{font-family:inherit;font-size:15px;background:var(--panel2);color:var(--text);
+border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+.reader-tools button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.reader-tools button:disabled{opacity:.4;cursor:default}
+.reader-tools button.active{background:var(--gold);color:#171207;border-color:var(--gold)}
+.reader-tools select{font-family:inherit;font-size:15px;background:var(--panel2);color:var(--text);
+border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+#fontSizeLabel{font-size:14px;color:var(--muted);min-width:44px;text-align:center}
+.read-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.content p.reading{background:rgba(212,162,78,.14);border-radius:4px}
+@media(max-width:640px){.hero-text h1{font-size:34px}.cover{width:190px}.content{font-size:17px}
+.chapter .desc{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+<a class="brand" href="index.html">門禁<span>之後</span></a>
+<span>連載中 · 14/20 章</span>
+</div></div>
+<div class="wrap">
+<div class="hero">
+<div class="cover"><img src="assets/cover.webp" alt="《門禁之後》封面"></div>
+<div class="hero-text">
+<span class="badge solid">連載中</span><span class="badge">商戰懸疑</span><span class="badge">都會愛情</span>
+<h1>門禁之後</h1>
+<div class="author">作者：資深年輕男孩</div>
+<div class="stats">預計 20 章 · 已出 14 章 · 約 106,040 字 · 連載中</div>
+<div class="synopsis">林守正，38 歲，安峻保全夜班組長。八年前他是警察，因為不肯在筆錄上改口，離開了警界；如今他守著台中七期鼎衡大樓的夜，守著一扇一扇不會自己開口說話的門。<br><br>3 月 9 日深夜 23 點 52 分，十二樓會議室的門被打開，開門卡號 P-02——那是掛在他腰上的巡邏卡。那晚是他的班，他人在 B3。<br><br>許晏清，鼎衡總裁。大里廠遷廠出售的背信疑雲燒到她身上，二叔許振南磨刀霍霍，董事會的錄音不見了，調查局的搜索票已經開出來。唯一的證人，是那個半夜擋下她調門禁紀錄的夜班組長。<br><br>一個守門的人，一個守不住公司的人。門禁之後的真相，要從一張不該開門的卡查起。</div>
+<div class="notice"><b>連載中：</b>本書預計 20 章，目前已刊出第 1–14 章，第 15–20 章尚未刊出，刊出後本站會同步更新。</div>
+<a class="btn" href="chapters/chapter-01.html">開始閱讀 →</a>
+</div>
+</div>
+<div class="section">
+<h2>章節目錄</h2>
+<div class="chapter">
+<div class="num">01</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-01.html">第1章　夜班</a></div>
+<div class="desc">遷廠案洩密隔夜，總裁深夜要調門禁紀錄，被夜班組長以規定擋下；他自己點開紀錄，發現開門的是他腰上的巡邏卡。</div>
+</div>
+<div class="wc">約 7,189 字</div>
+</div><div class="chapter">
+<div class="num">02</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-02.html">第2章　巡邏卡</a></div>
+<div class="desc">安峻主任洪國樑拿著伺服器列印的門禁報表，指名當班的林守正；許晏清調閱他的人事資料，當面約談，提出交易，被他拒絕。當晚他被停職。</div>
+</div>
+<div class="wc">約 7,992 字</div>
+</div><div class="chapter">
+<div class="num">03</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-03.html">第3章　臨時調派</a></div>
+<div class="desc">林守正被停職後去安養中心看父親，看到父親收著的十二張鼎衡股票；他打電話給許晏清，開出三個條件，安峻總公司越過洪國樑，……</div>
+</div>
+<div class="wc">約 8,838 字</div>
+</div><div class="chapter">
+<div class="num">04</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-04.html">第4章　飯局</a></div>
+<div class="desc">林守正把吳俊凱的證詞原封不動報告給許晏清；她拉開辦公室牆上的滑門，第一次讓他看她的股權白板。隔天晚上，……</div>
+</div>
+<div class="wc">約 7,502 字</div>
+</div><div class="chapter">
+<div class="num">05</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-05.html">第5章　誘餌</a></div>
+<div class="desc">面對背信檢舉，許晏清決定先抓內鬼：三版「越南平陽廠併購補充資料」（8 億給陳怡君、12 億給鍾佩瑜、15 億給杜明輝）。……</div>
+</div>
+<div class="wc">約 8,777 字</div>
+</div><div class="chapter">
+<div class="num">06</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-06.html">第6章　工地</a></div>
+<div class="desc">聲明發出，林守正被安峻調到烏日的晟遠建設工地當夜班，鼎衡大樓的權限全部取消；董事會上許振南拿影片和「金水仔的後生」逼問許晏清，……</div>
+</div>
+<div class="wc">約 7,346 字</div>
+</div><div class="chapter">
+<div class="num">07</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-07.html">第7章　弱電室</a></div>
+<div class="desc">4/1（四）深夜，許晏清開公務車把林守正藏在後座帶進鼎衡大樓 B2 西側攝影機死角，用總裁卡和從總務處鑰匙櫃拿的備用鑰匙打開 B1 弱電室；……</div>
+</div>
+<div class="wc">約 6,518 字</div>
+</div><div class="chapter">
+<div class="num">08</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-08.html">第8章　錄音</a></div>
+<div class="desc">4/2 凌晨在車上，她說天亮就開保險櫃，他把隨身碟交給她。4/2（五）一早她先把弱電室備用鑰匙放回總務處，……</div>
+</div>
+<div class="wc">約 7,009 字</div>
+</div><div class="chapter">
+<div class="num">09</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-09.html">第9章　交換</a></div>
+<div class="desc">4/5 深夜他收到照片，沒有告訴她，當晚在松柏後方防火巷找到拍照的牆頭缺口與一根沒點過、濾嘴咬扁的菸。4/6 曾國威來電約飯；……</div>
+</div>
+<div class="wc">約 7,670 字</div>
+</div><div class="chapter">
+<div class="num">10</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-10.html">第10章　搜索</a></div>
+<div class="desc">4/12（一）清晨，調查局持搜索票同時搜索她七期 32 樓的家與鼎衡大樓。她要林守正躲進書房，他扣好制服襯衫、自己開門，……</div>
+</div>
+<div class="wc">約 6,946 字</div>
+</div><div class="chapter">
+<div class="num">11</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-11.html">第11章　暫代</a></div>
+<div class="desc">4/13 凌晨車上，她在筆記本寫下九位董事、劃掉二叔、白慧蘭、侯建邦，算出二叔的「五票」得從高橋、葛文淵、鄭玉霞裡拿兩票。……</div>
+</div>
+<div class="wc">約 6,832 字</div>
+</div><div class="chapter">
+<div class="num">12</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-12.html">第12章　筆錄</a></div>
+<div class="desc">4/16 宋芷涵把公司聲明稿（「林守正先生係自行進入……總經理事前並不知情」）放上許晏清的餐桌，她算完一千四百多人對一個人，說「現在不簽，……</div>
+</div>
+<div class="wc">約 6,678 字</div>
+</div><div class="chapter">
+<div class="num">13</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-13.html">第13章　樓梯間</a></div>
+<div class="desc">4/20 晚許晏清開車到大里，在巷口車上坐到十一點，上四樓敲門；林守正聽出是她，沒有開門，背靠鐵門坐了一夜；她在樓梯上坐到凌晨，……</div>
+</div>
+<div class="wc">約 8,020 字</div>
+</div><div class="chapter">
+<div class="num">14</div>
+<div class="body">
+<div class="title"><a href="chapters/chapter-14.html">第14章　委託書</a></div>
+<div class="desc">4/23 盧正雄回診後仍說「我答應過頭家」，她在醫院門口把「問到也問不到」原原本本告訴守正。4/24 她把十三個徵求場所的地圖攤開，……</div>
+</div>
+<div class="wc">約 8,723 字</div>
+</div>
+</div>
+<div class="section">
+<h2>即將刊出</h2>
+<div class="chapter coming">
+<div class="num">15</div>
+<div class="body">
+<div class="title">第15章</div>
+<div class="desc">尚未刊出</div>
+</div>
+<div class="soon">未刊出</div>
+</div><div class="chapter coming">
+<div class="num">16</div>
+<div class="body">
+<div class="title">第16章</div>
+<div class="desc">尚未刊出</div>
+</div>
+<div class="soon">未刊出</div>
+</div><div class="chapter coming">
+<div class="num">17</div>
+<div class="body">
+<div class="title">第17章</div>
+<div class="desc">尚未刊出</div>
+</div>
+<div class="soon">未刊出</div>
+</div><div class="chapter coming">
+<div class="num">18</div>
+<div class="body">
+<div class="title">第18章</div>
+<div class="desc">尚未刊出</div>
+</div>
+<div class="soon">未刊出</div>
+</div><div class="chapter coming">
+<div class="num">19</div>
+<div class="body">
+<div class="title">第19章</div>
+<div class="desc">尚未刊出</div>
+</div>
+<div class="soon">未刊出</div>
+</div><div class="chapter coming">
+<div class="num">20</div>
+<div class="body">
+<div class="title">第20章</div>
+<div class="desc">尚未刊出</div>
+</div>
+<div class="soon">未刊出</div>
+</div>
+</div>
+</div>
+<footer><div class="wrap">《門禁之後》作者：資深年輕男孩｜本書所有公司、機構、地名與人物均為虛構，如有雷同純屬巧合。<br>本站為 GitHub Pages 免費閱讀站，分享連結即可邀請朋友一起讀。</div></footer>
+
+</body>
+</html>

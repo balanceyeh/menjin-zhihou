@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第14章 委託書｜門禁之後</title>
+<meta name="description" content="《門禁之後》——商戰懸疑＋愛情，連載中。作者：資深年輕男孩。">
+
+<style>
+:root{--bg:#14110d;--panel:#1d1913;--panel2:#241f18;--text:#e9e1d2;--muted:#a99e86;
+--line:#3a3226;--gold:#d4a24e;--gold2:#b98a3c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Noto Serif TC","Songti TC",Georgia,serif;
+line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:var(--text)}
+.topbar .brand{font-weight:700;letter-spacing:.15em}
+.topbar .brand span{color:var(--gold)}
+/* hero */
+.hero{display:flex;gap:36px;padding:44px 0 30px;flex-wrap:wrap}
+.cover{width:250px;flex:0 0 auto}
+.cover img{width:100%;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:block}
+.hero-text{flex:1;min-width:280px}
+.hero-text h1{font-size:42px;letter-spacing:.08em;line-height:1.3;margin:6px 0 4px}
+.hero-text .author{color:var(--muted);font-size:17px;margin-bottom:14px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;
+padding:2px 12px;font-size:13px;margin-right:8px;letter-spacing:.1em}
+.badge.solid{background:var(--gold);color:#171207;font-weight:700}
+.stats{color:var(--muted);font-size:15px;margin:14px 0}
+.synopsis{font-size:17px;margin:16px 0 22px;color:#ddd2ba}
+.notice{background:var(--panel);border:1px solid var(--gold);border-radius:8px;
+padding:12px 16px;font-size:15px;line-height:1.8;margin:0 0 8px;color:#ddd2ba}
+.notice b{color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:#171207;font-weight:700;padding:11px 26px;
+border-radius:6px;font-size:17px;letter-spacing:.05em}
+.btn:hover{background:var(--gold2);text-decoration:none}
+/* chapters */
+.section{padding:26px 0 10px}
+.section h2{font-size:22px;letter-spacing:.2em;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.chapter{display:flex;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.chapter:hover{background:var(--panel)}
+.chapter .num{color:var(--gold);font-size:15px;min-width:34px;text-align:right;font-family:Georgia,serif}
+.chapter .body{flex:1}
+.chapter .title{font-size:18px;font-weight:700}
+.chapter .title a{color:var(--text)}
+.chapter .title a:hover{color:var(--gold)}
+.chapter .desc{color:var(--muted);font-size:14.5px;line-height:1.7;margin-top:2px}
+.chapter .wc{color:var(--muted);font-size:13px;white-space:nowrap}
+.chapter.coming{opacity:.55}
+.chapter.coming .title{color:var(--muted)}
+.chapter.coming:hover{background:transparent}
+.chapter .soon{color:var(--gold);font-size:13px;white-space:nowrap}
+/* chapter page */
+.chapter-head{text-align:center;padding:38px 0 8px}
+.chapter-head .kicker{color:var(--gold);letter-spacing:.3em;font-size:14px}
+.chapter-head h1{font-size:30px;margin:8px 0 4px;letter-spacing:.06em}
+.chapter-head .meta{color:var(--muted);font-size:14px}
+.epigraph{border-left:3px solid var(--gold);margin:26px 0 6px;padding:6px 0 6px 18px;
+color:#cfc3a8;font-size:17px;line-height:1.9}
+.content{padding:26px 0 10px;font-size:18px}
+.content p{margin:0 0 1.4em;text-indent:2em}
+.content h2{font-size:20px;margin:1.6em 0 .8em;text-indent:0}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:22px 0 40px;flex-wrap:wrap}
+.pager a{border:1px solid var(--line);border-radius:6px;padding:10px 18px;color:var(--text);font-size:15px}
+.pager a:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
+.pager .disabled{color:#5c5344;border-color:#2c261c;cursor:default}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px;line-height:1.8}
+/* reader tools */
+.reader-tools{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--panel);
+border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:22px 0 4px;position:sticky;top:0;z-index:10}
+.tool-group{display:flex;gap:8px;align-items:center}
+.tool-label{color:var(--muted);font-size:14px;letter-spacing:.1em}
+.reader-tools button{font-family:inherit;font-size:15px;background:var(--panel2);color:var(--text);
+border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+.reader-tools button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.reader-tools button:disabled{opacity:.4;cursor:default}
+.reader-tools button.active{background:var(--gold);color:#171207;border-color:var(--gold)}
+.reader-tools select{font-family:inherit;font-size:15px;background:var(--panel2);color:var(--text);
+border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+#fontSizeLabel{font-size:14px;color:var(--muted);min-width:44px;text-align:center}
+.read-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.content p.reading{background:rgba(212,162,78,.14);border-radius:4px}
+@media(max-width:640px){.hero-text h1{font-size:34px}.cover{width:190px}.content{font-size:17px}
+.chapter .desc{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+<a class="brand" href="../index.html">門禁<span>之後</span></a>
+<a href="../index.html">目錄</a>
+</div></div>
+<div class="wrap">
+<div class="chapter-head">
+<div class="kicker">第 14 章 / 預計 20 章 · 連載中</div>
+<h1>委託書</h1>
+<div class="meta">約 8,723 字 · 作者：資深年輕男孩</div>
+</div>
+<div class="reader-tools">
+<div class="tool-group">
+<span class="tool-label">字體</span>
+<button id="fontMinus" type="button">A-</button>
+<span id="fontSizeLabel">18px</span>
+<button id="fontPlus" type="button">A+</button>
+</div>
+<div class="tool-group">
+<span class="tool-label">朗讀</span>
+<button id="playBtn" type="button">▶ 朗讀本章</button>
+<button id="stopBtn" type="button" disabled>■ 停止</button>
+<select id="rateSel" aria-label="朗讀語速">
+<option value="0.8">0.8x</option>
+<option value="1" selected>1.0x</option>
+<option value="1.2">1.2x</option>
+<option value="1.5">1.5x</option>
+</select>
+</div>
+</div>
+<p class="read-note" id="readNote">朗讀使用你裝置內建的中文語音，聲音依手機／電腦而定；字體大小會自動記住。</p>
+<div class="epigraph">停止過戶以後，股東名簿就凍結了。三億兩千萬股，每一股的主人都已經寫定。剩下來的戰爭，是一張一張委託書，是一顆一顆蓋對了的印章。</div>
+<div class="content">
+<p>診間的門關上以後，許晏清在候診區又坐了二十分鐘。</p>
+<p>她沒有走，是因為她想看盧正雄出來的時候是什麼表情。如果他出來看到她還在，會不會再多說一句。她在香港談判的時候，常常用這一招：對方說完拒絕的話，你不走，就坐在原來的位子上，讓他自己覺得那句話說得太重。</p>
+<p>十點四十分，診間的門開了。盧正雄拿著一張批價單走出來，看到她，腳步停了一下。</p>
+<p>「醫生怎麼說？」她站起來。</p>
+<p>「老款。血壓較懸，藥閣加一粒。」盧正雄說，「妳毋免等我。」</p>
+<p>「我送你回去。」</p>
+<p>「阮後生欲來載。」盧正雄說，「晏清，妳莫閣問。這件代誌，我答應過頭家。」</p>
+<p>他說完，往批價櫃台走過去，背有一點駝，灰色夾克的肩膀那裡洗得發白。她站在原地看著他排進隊伍裡，沒有追上去。</p>
+<p>這一招對盧叔叔沒有用。他不是在談判。他是在守一個三十年前答應過的規矩，守規矩的人不會因為你多坐二十分鐘就改口。</p>
+<p>她走出醫院，在門口的計程車招呼站旁邊打電話給守正。</p>
+<p>物流倉這個時間是早上的第一次休息。電話響了四聲，他接起來，背景是堆高機倒車的聲音。</p>
+<p>「問到了。」她說，「也問不到。他有錄，可是他說只交給我爸。」</p>
+<p>「妳爸知道東西在哪裡嗎？」</p>
+<p>「我不知道他知不知道。就算他知道，他也說不出來。」她說，「昨天我問他，他只按了我的手一下。」</p>
+<p>電話那頭安靜了幾秒。</p>
+<p>「先放著。」他說，「盧廠長說他答應過妳爸，那東西就不會不見。他會守著。」</p>
+<p>「你怎麼知道？」</p>
+<p>「我爸也是這種人。」他說，「頭家講的話，他記三十年。」</p>
+<p>她掛掉電話。昨天她說問到什麼都跟他講、問不到也跟他講，今天兩樣都講了。這種感覺很奇怪。以前她做一件事，只會在做完以後告訴需要知道的人，而且只告訴他們需要知道的那一部分。現在她在醫院門口，把一件還沒有結果的事情，原原本本講給一個在物流倉搬箱子的人聽。</p>
+<p>講完以後，她發現自己輕鬆了一點。</p>
+<p>四月二十四日，禮拜六，晚上八點，七期三十二樓。</p>
+<p>餐桌上攤著一張台中市地圖，上面用紅筆圈了十三個點。</p>
+<p>「十三個徵求場所。」許晏清說，「西屯四個，南屯三個，北屯兩個，大里三個，太平一個。都是證券行門口，或是證券行旁邊的騎樓。禮拜一開始，每天早上九點到下午一點半，跟著股市開盤的時間。」</p>
+<p>林守正坐在她對面，面前是一個吃了一半的便當。他下午兩點半下班，回大里睡了三個小時，騎車過來，身上還有倉庫的灰塵味。</p>
+<p>「每一個點要放什麼？」</p>
+<p>「一頂大陽傘，一張桌子，兩個人。」她說，「桌上放委託書、徵求說明、紀念品。紀念品是公司統一發的，今年是一組不鏽鋼保溫杯，兩邊都一樣，誰都不能多送。徵求人不能拿錢換委託書，也不能拿禮券、拿車馬費。」</p>
+<p>「那差在哪裡？」</p>
+<p>「差在人。」她說，「散戶手上一張、兩張股票，他們不懂董事會，不懂累積投票。他們會把委託書交給誰，看的是站在陽傘底下的人是誰。」</p>
+<p>她拿起紅筆，在大里那三個點上各畫了一個叉。</p>
+<p>「大里這三個點，我原本打算請徵求公司派人去站。」她說，「可是我想先問你。」</p>
+<p>他看著那三個叉。</p>
+<p>這是他們說好以後，她第一次在做決定以前先問他。他知道她原本可以不問。徵求公司的合約她一定已經看過了，人力怎麼排、一天多少錢，她算得比誰都清楚。</p>
+<p>「大里人不會去陽傘底下。」他說，「尤其是大里廠的老員工。他們手上的股票，很多是當年員工認股買的，一個人十張、二十張，放了二十年沒有動過。他們不會把委託書交給一個不認識的年輕人，更不會交給妳。」</p>
+<p>「那他們交給誰？」</p>
+<p>「交給黃金龍。」他說，「員工持股信託是黃金龍那個委員會在決定，信託的那 5.9% 照委員會投。可是信託以外，老員工自己手上的股票，大部分也是看黃金龍怎麼說。」</p>
+<p>「黃金龍上禮拜已經表態支持我二叔了。」</p>
+<p>「我知道。」他說，「所以妳在大里擺三頂陽傘，沒有用。」</p>
+<p>她把紅筆放下來，看著地圖。過了一會兒，她把大里那三個點旁邊寫的「徵求公司」劃掉，在旁邊寫了兩個字：再議。</p>
+<p>「我禮拜天去晴園看我爸。」他說，「看完我回大里廠那邊繞一下。那邊有幾個以前的厝邊，我很久沒去了。」</p>
+<p>「去問什麼？」</p>
+<p>「還不知道。」他說，「二頭家說暫緩關廠，那邊的人怎麼想，總要有人去聽。」</p>
+<p>她看著他。這句話如果是三月的她，會立刻接著說：好，你去，聽到什麼回來告訴我，我來判斷要怎麼用。</p>
+<p>「聽到什麼，」她說，「你先自己想一想，再跟我講。」</p>
+<p>他笑了一下，低頭把便當吃完。</p>
+<p>四月二十五日，禮拜天，下午三點，北屯晴園長照中心。</p>
+<p>林金水今天的精神很好，好到讓人有點不安。</p>
+<p>他平常走路走得慢，路遠了才坐輪椅。林守正推他到頂樓的空中花園，他就從輪椅上站起來，扶著玻璃圍欄，自己慢慢走，繞了半圈才肯坐回去。</p>
+<p>「阿正仔，」父親說，「明仔載愛早一點去廠裡，三號車的車刀欲換，我毋去，彼個少年的毋知按怎換。」</p>
+<p>他把父親扶回輪椅上。</p>
+<p>「爸，廠裡有人換。」</p>
+<p>「無啦，彼台我顧三十年，別人毋知伊的聲。」父親說，「頭家講，彼台車無我袂行。」</p>
+<p>三號車床。父親的手指就是在那台車床上捲進去的，一九九八年六月。二十九年了，父親什麼都忘了，忘了自己住在哪裡，忘了兒子現在幾歲，就是沒有忘記那台車床。</p>
+<p>護理師過來量血壓的時候跟他說，林伯伯這個禮拜有兩次晚上在走廊上走，說要去上班，護理站的人把他帶回房間。</p>
+<p>「我們會多注意。」護理師說，「晚上門都有管制，你放心。」</p>
+<p>他點頭，在巡邏筆記上記了一行：四月二十五日，父親夜間兩次離房，說要上班，護理站帶回。</p>
+<p>五點多，他騎車到大里廠後門。</p>
+<p>大里廠的後門對著一條小巷子，巷子兩邊是三、四層樓的舊透天，以前住的都是廠裡的員工。他小時候在這條巷子裡長大，每一家的狗他都認得。現在狗換了好幾代，有幾間房子已經空了，鐵門上貼著出租的紅紙。</p>
+<p>巷口那間雜貨店還在。招牌褪色了，門口還是擺著一個冰櫃，上面放一排彈珠汽水。</p>
+<p>「阿嬌姨。」他站在門口叫。</p>
+<p>阿嬌姨七十多歲，以前是廠裡的包裝女工，退休以後跟丈夫開了這間雜貨店。她從店裡探出頭，瞇著眼睛看了很久，才叫出來：「正仔？金水仔的後生？哎唷，你哪會變遮老！」</p>
+<p>他在店門口的板凳坐下來，阿嬌姨開了一瓶彈珠汽水給他。他們聊他爸，聊巷子裡誰搬走了、誰過世了，聊到最後，阿嬌姨壓低聲音。</p>
+<p>「正仔，我問你喔。你閣佇彼個女總裁身邊做代誌，著無？」</p>
+<p>「我沒有在幫她做事了。」他說，「我現在在物流倉搬貨。」</p>
+<p>「喔。」阿嬌姨看起來有點失望，又有點放心，「我是想講，二頭家講廠無欲關矣，阮巷仔內的人攏咧歡喜。毋過頂個月，有人來阮兜拍相片。」</p>
+<p>「拍什麼相片？」</p>
+<p>「拍壁啦，拍阮兜的壁、阮兜的天篷，講是欲起大樓進前愛先拍，以後若是有裂開，才知影是毋是in害的。」阿嬌姨說，「來兩個少年的，穿背心，講是啥物技師公會。有留一張紙予我。」</p>
+<p>林守正的手停住了。</p>
+<p>鄰房現況鑑定。蓋大樓以前，起造人要先請技師把附近的房子拍照存證，以後施工震裂了牆，才有根據賠。他在分局的時候處理過幾次工地糾紛，知道那張紙是什麼。</p>
+<p>「那張紙還在嗎？」</p>
+<p>「我囥佇佗位我袂記得矣。」阿嬌姨說，「你過兩工閣來，我叫阮翁揣看覓。」</p>
+<p>四月二十六日，禮拜一，早上八點五十分，文心路上一間證券行門口。</p>
+<p>大陽傘是深藍色的，上面印著「振東投資股份有限公司　徵求場所」。傘底下一張折疊桌，桌上排著一疊委託書、一疊徵求說明，還有兩箱保溫杯。</p>
+<p>許晏清站在桌子後面。</p>
+<p>她身上穿的是一件白襯衫和一條深色長褲，沒有穿套裝，也沒有穿高跟鞋。杜明輝昨天晚上傳訊息勸她不要親自站，說記者會拍，說一個停職的總經理站在證券行門口發傳單，看起來很難看。</p>
+<p>她回他：難看沒有關係。</p>
+<p>對面騎樓下也有一頂陽傘，紅色的，上面印著「翊豐投資股份有限公司　徵求場所」。那邊的桌子比她的長，站了四個人，都是二十幾歲的年輕人，穿著同樣的紅色背心，笑容很整齊。常立衡請的是台北一間專門做委託書徵求的公司，這種公司每年股東會旺季在全台灣跑，一張委託書算一張的錢。</p>
+<p>九點，證券行的鐵門拉起來。陸陸續續有人進出，大部分是退休的老人家，戴著老花眼鏡，手上拿著存摺。</p>
+<p>第一個走到她桌前的是一個阿伯，七十歲左右，手上拿著一張皺巴巴的開會通知書。</p>
+<p>「這是啥物？」阿伯指著委託書。</p>
+<p>「委託書。」她說，「阿伯，你有鼎衡的股票，六月十八號要開股東會，選董事。你如果沒有要親自去開會，可以把投票權委託給我們，我們替你投。」</p>
+<p>「委託予恁，有送啥物？」</p>
+<p>「一組保溫杯。」她說，「兩邊都一樣，公司統一發的。」</p>
+<p>阿伯看了一眼對面的紅傘。「彼爿講伊有加送。」</p>
+<p>「加送是違法的。」她說，「阿伯，如果有人說要另外送你東西，或是給你錢，你不要拿。拿了，你的委託書會被認定無效。」</p>
+<p>阿伯看了她很久，好像在判斷她是不是在騙他。然後他從口袋裡掏出一個塑膠袋，裡面是一顆圓形的印章。</p>
+<p>「愛蓋印仔喔？」</p>
+<p>「要蓋你當初開戶時留的那顆印章，原留印鑑。」她說，「蓋錯了，這張委託書就沒有用。」</p>
+<p>阿伯把印章拿出來，在委託書上蓋了一下。她拿起來對照開會通知書上的印鑑樣式，看了兩次。不一樣。開會通知書上的印鑑是方的，阿伯手上這顆是圓的。</p>
+<p>「阿伯，這顆不對。」她說，「你開戶的時候用的是方的那一顆。」</p>
+<p>阿伯愣住，臉漲紅了。「彼顆……彼顆阮某收起來矣。」</p>
+<p>「沒關係。」她說，「你回去找，找到了再來。我們每天都在這裡，到五月底。」</p>
+<p>阿伯拿起塑膠袋走了，走到對面的紅傘底下停了一下，紅背心的年輕人很熱情地迎上去。她看著他們低頭說話，年輕人拿出一張東西給阿伯看，阿伯搖搖頭，又走了。</p>
+<p>一個早上，她收到二十三份委託書，其中四份印鑑不對，退回去。對面收了多少她不知道，可是她看到紅傘底下一直有人排隊。</p>
+<p>中午收攤的時候，一個穿西裝的中年男人走過來，拿手機對著她拍了兩張，轉身就走。</p>
+<p>隔天的財經新聞，標題是：「停職總經理親上火線　許晏清騎樓下討委託書」。</p>
+<p>四月二十七日，禮拜二，下午三點，鼎衡大樓 B1，股務室。</p>
+<p>許晏清刷卡進大樓的時候，一樓櫃台的安峻保全看了她一眼，很快低下頭。她現在是停職的總經理，還是董事。總裁卡在停職以後被關掉了十四樓的權限，能到的樓層只剩 B1、十二樓會議室和一樓大廳。</p>
+<p>股務室主管葉美玲把一個牛皮紙袋交給她。</p>
+<p>「停止過戶日的股東名簿，振東投資以徵求人身分申請的那一份。」葉美玲說，「依規定我們只能給股東的戶號、姓名、持股數，地址要遮掉。」</p>
+<p>「謝謝葉姐。」</p>
+<p>葉美玲在鼎衡做了二十五年股務。四月二號早上，她站在董事長室的保險櫃前面，輸入密碼，看著八月那一格是空的。那天以後，她跟許晏清說話都很小聲。</p>
+<p>「許總。」葉美玲說，「翊豐那邊上禮拜也來申請了，申請的人是常董的特助，姓曾。」</p>
+<p>「曾國威。」</p>
+<p>「對。」葉美玲說，「他拿名簿的時候，問了我一句，振東投資申請了沒有。」</p>
+<p>許晏清把紙袋收進公事包。曾國威問這一句，不是因為他不知道。他想讓葉美玲把這一句話帶給她。</p>
+<p>四月二十八日，禮拜三，晚上九點，七期三十二樓。</p>
+<p>杜明輝帶著一台筆電來，坐在餐桌前面，把螢幕轉過來給她看。</p>
+<p>「這是我用股東名簿跑出來的。」杜明輝說，「停止過戶日，總股數三億兩千萬股。我們這邊，振東投資 13.6%，妳個人 2.1%，合計 15.7%。徵求了三天，十三個點加起來收到四百一十二份委託書，扣掉印鑑不符和重複的，有效的大概是 0.6%，其中有十幾個老員工和中實戶，一個人就拿幾十張。外資和本國法人那邊，我跟宋律師一家一家打電話，目前口頭答應支持我們的，合計大概 4.8%。」</p>
+<p>「所以我們是 21.1%。」</p>
+<p>「21.1%。」杜明輝點了一下滑鼠，畫面換成另一張表，「對面。翊豐和它的人頭帳戶，停止過戶前買到 15.8%。二叔一家 7.4%，中台創投 3.1%，合計 26.3%。員工持股信託 5.9%，四月十五日那天晚上就表態支持二頭家，加上去是 32.2%。他們的委託書收得比我們快，我估三天下來有 1% 左右。外資那邊，翊豐找了一間投資顧問公司去拜訪，我聽說有兩家已經答應他們，算 2.4%。」</p>
+<p>「35.6%。」</p>
+<p>「信託那 5.9% 我先不算，表態不等於投票，股東會當天才算數。」杜明輝說，「只算手上確定的，他們大概 29.7%，我們 21.1%，差 8 個多百分點。」</p>
+<p>八點六個百分點。兩千七百五十二萬股。</p>
+<p>她看著那張表，表格最下面還有一行沒有分配的：大和工機 6.8%，外資與本國法人尚未表態 10.8%，散戶未表態約 25%。</p>
+<p>「大和呢？」</p>
+<p>「高橋常務那邊，宋律師上禮拜打過一次電話，秘書說常務在東京開會。」杜明輝說，「晏清，我老實講。如果信託不回來，大和就算站到我們這邊，我們也只有 28%。散戶的委託書，一天收一百多份，收到六月也補不了。」</p>
+<p>她沒有馬上接話。杜明輝的習慣是先把最壞的數字講出來，這一點她一直很欣賞。可是今天他講完以後，看著她的眼神裡有一點東西，她以前沒有在他臉上看過。</p>
+<p>那是在等她說，沒關係，我還有辦法。</p>
+<p>「信託那 5.9%，」她說，「是黃金龍那個委員會決定的。」</p>
+<p>「對。」</p>
+<p>「黃金龍為什麼支持我二叔？」</p>
+<p>杜明輝看著她，好像這個問題的答案太明顯了。「因為二頭家說大里廠不關了。」</p>
+<p>四月二十九日，禮拜四，下午三點，大里廠後門的雜貨店。</p>
+<p>阿嬌姨把一張對摺了兩次的紙交給林守正。</p>
+<p>「阮翁佇冰箱頂懸揣著的。」阿嬌姨說，「伊講彼工收著，順手囥佇遐。」</p>
+<p>紙是 A4 大小，上面的標題印著：「鄰房現況鑑定通知書」。發文單位是台中市一個土木技師公會，收件人是阿嬌姨丈夫的名字。內容寫著：本會受起造人委託，辦理下列工程施工前之鄰房現況鑑定，請惠予配合。</p>
+<p>工程名稱：大里區某段某地號集合住宅新建工程。</p>
+<p>起造人：晟遠開發股份有限公司。</p>
+<p>建造執照申請案號：一串英文字母加數字。</p>
+<p>預定拆除既有建物時間：一一七年一月。</p>
+<p>一一七年，就是二〇二八年。明年一月。</p>
+<p>他看著那張紙，看了很久。阿嬌姨在旁邊說了什麼，他沒有聽進去。</p>
+<p>二頭家四月十五日在鼎衡大樓大門的台階上對記者說，大里廠暫緩關廠。那一天下午，阿嬌姨家的牆已經被拍過照了。</p>
+<p>他拿出手機，連上台中市政府都市發展局的建管系統，在建照申請進度查詢那一欄，一個字一個字輸入那串案號。</p>
+<p>畫面跳出來。</p>
+<p>收件日期：一一六年三月三十日。</p>
+<p>案件狀態：審查中。</p>
+<p>三月三十日。比二頭家站在大門的台階上宣布暫緩關廠，早了半個月。</p>
+<p>他把那個畫面截圖存下來，把鑑定通知書拍了三張照片，正面、背面、發文字號的特寫。他問阿嬌姨，這張紙可不可以借他幾天。</p>
+<p>「你欲提去創啥？」</p>
+<p>「我想給廠裡的人看。」他說，「二頭家說廠不關，可是有人已經在申請要在這塊地上蓋大樓了，時間就是明年一月。」</p>
+<p>阿嬌姨的臉色變了。她看著那張紙，又看著他。</p>
+<p>「正仔，你講的是真的？」</p>
+<p>「紙上寫的。」他說，「阿嬌姨，我不是在幫誰講話。我只是覺得，巷子裡的人有權利知道。」</p>
+<p>晚上，他把那張紙放在三十二樓的餐桌上。</p>
+<p>許晏清讀完，抬起頭，眼睛很亮。他知道這種亮，她在弱電室看到控制器紀錄跳出來的時候，眼睛也是這樣。</p>
+<p>「三月三十日送件。」她說，「二叔四月十五日宣布暫緩關廠的時候，晟遠的建照已經在市府審查了半個月。他不可能不知道。」</p>
+<p>「他知不知道，我不能證明。」他說，「紙上只寫晟遠開發。」</p>
+<p>「晟遠開發的錢是從哪裡來的，你跟我都知道。」</p>
+<p>「我知道，可是大里的人不知道。」他說，「而且我現在拿不出證據。」</p>
+<p>她把那張紙拿起來，又看了一遍，然後拿起手機。</p>
+<p>「我現在打給週刊。」她說，「三月十日那一篇是他們刊的，他們會想要這個。這禮拜五截稿，下禮拜一上架，剛好在大里人最需要知道的時候。」</p>
+<p>「不要。」</p>
+<p>她停住，手指還在螢幕上。</p>
+<p>「不要用他們。」他說，「三月十日早上，大里廠的人是在週刊上看到自己要被資遣的。那天晚上黃金龍坐在鼎衡大樓門口的花台邊，喝到要我叫計程車送他回去。妳現在再用週刊告訴他們，二頭家騙了他們，他們只會覺得，又是一個在台北、在七期的人，拿他們的事去做文章。」</p>
+<p>「那你要我怎麼做？」</p>
+<p>「去跟他們說。」他說，「妳自己去。站在他們面前，把這張紙拿給他們看。他們要罵妳，就讓他們罵。」</p>
+<p>她看著他。</p>
+<p>他知道她在算。週刊一篇報導，二十萬人看到，三天之內所有散戶都會知道二叔在說謊，委託書會像水一樣流過來。去大里，站在四百個恨她的人面前，最好的結果是他們聽完，最壞的結果是有人朝她丟東西。用數字算，週刊贏。</p>
+<p>她把手機放下來。</p>
+<p>「黃金龍會讓我去嗎？」</p>
+<p>「我去問他。」他說，「不是幫妳問。是我自己要問。這張紙是阿嬌姨家的，是我從巷子裡拿出來的，我要拿回去給他們看。妳要來，就一起來。」</p>
+<p>她想了一下，說：「好。」</p>
+<p>說完，她拿起手機，把剛剛打開的週刊記者的電話號碼關掉了。</p>
+<p>四月三十日，禮拜五，晚上七點，黃金龍在大里的家。</p>
+<p>黃金龍家是一間兩層樓的透天，一樓客廳擺著一套舊的木頭沙發，牆上掛著一張大里廠十週年的團體照，照片裡幾百個人站在廠房前面，前排正中間坐著許振東和許振南。</p>
+<p>林守正把鄰房鑑定通知書和建管系統的截圖放在茶几上。</p>
+<p>黃金龍拿起老花眼鏡，一個字一個字看。看完，他把眼鏡摘下來，往茶几上一丟。</p>
+<p>「這是她叫你提來的？」</p>
+<p>「不是。」林守正說，「這是阿嬌姨家的，我自己去問的。我給她看過了，她本來要寄給週刊，我叫她不要。」</p>
+<p>黃金龍看著他，眼睛裡有血絲。</p>
+<p>「你知影我四月十五暗時做啥物？」黃金龍說，「我召信託委員會，七個委員，我講二頭家答應廠無欲關，咱著挺二頭家。七個人攏舉手。」</p>
+<p>「我知道。」</p>
+<p>「你知影外口按怎講你？」黃金龍說，「講你替頭家擋機油擋袂夠，閣替頭家的查某囝去關。講你入侵人的電腦，予安峻辭頭路。」</p>
+<p>「我知道。」林守正說，「我是被辭了。那件事我自己會負責。今天不是在講我。」</p>
+<p>黃金龍站起來，走到牆邊，看著那張十週年的團體照。照片的第三排左邊數過來第七個人，是林金水，那時候兩隻手都還是完整的。</p>
+<p>「禮拜天暗時。」黃金龍說，背對著他，「廟口的活動中心，七點。我會叫人。她欲來，就予伊來。伊講伊的，我毋保證有人欲聽。」</p>
+<p>五月一日，禮拜六，晚上，七期三十二樓。</p>
+<p>許晏清在書房裡坐了四個小時。</p>
+<p>桌上原本放著一台筆電，螢幕上是她準備了一整天的投影片，二十二頁：大里廠的虧損曲線、南屯新廠的產能、補償方案的計算公式、轉調員工的交通補助。每一頁都很清楚，每一個數字都對。</p>
+<p>十點，她把筆電闔上。</p>
+<p>她拿出一張空白的 A4 紙，用鋼筆寫字。寫了一行，劃掉；再寫一行，又劃掉。</p>
+<p>十點半，守正傳訊息來：「我睡了，明天五點半上班，下午兩點半下班。妳幾點到大里？」</p>
+<p>她回：「六點半。我不帶投影片。」</p>
+<p>過了一分鐘，他回了一個字：「好。」</p>
+<p>五月二日，禮拜天，下午四點，大里一間媽祖廟的廟口。</p>
+<p>廟口廣場上搭著一頂紅色的大帳篷，帳篷底下掛著布條：「許振南董事　感謝大里鄉親支持」。帳篷旁邊停著一台黑色的轎車，許振南穿著一件淺灰色的 Polo 衫，站在帳篷前面跟幾個老人家握手，旁邊有人拿著相機拍。</p>
+<p>林守正騎車經過，在對面的檳榔攤前面停了一下。</p>
+<p>他看著許振南。許振南握手握得很用力，每握一個人，就叫一聲對方的名字，阿水、阿雄、阿嬌，叫得出來。三十年前，許振南就是這樣在大里廠裡走來走去，跟每一個師傅拍肩膀。</p>
+<p>五點，許振南上車走了。帳篷留著，布條也留著。</p>
+<p>晚上七點，廟口旁邊的活動中心。</p>
+<p>活動中心是一間鐵皮屋，裡面擺了一百多張塑膠椅，坐滿了，後面還站了一排人。大部分是五十歲以上的男人，有的穿著廠裡的工作服，有的穿著拖鞋，手上拿著菸，被管理員叫出去外面抽。</p>
+<p>林守正站在最後面的牆邊，這是他的習慣，進任何房間先看出口。活動中心有兩個門，前門對著廟口，側門通往後面的停車場。</p>
+<p>許晏清坐在前面第一排的旁邊，穿的還是那件白襯衫，手上拿著一張摺起來的紙。她沒有帶筆電，也沒有帶公事包。</p>
+<p>七點五分，黃金龍走到前面，拿起麥克風。</p>
+<p>「今仔日請大家來，是因為有人講伊有代誌欲講。」黃金龍說，「我先講好，我毋是替伊召的。伊講伊的，恁聽恁的。聽了欲按怎，恁家己決定。」</p>
+<p>台下有人喊：「叫伊轉去七期啦！」</p>
+<p>有人笑，有人跟著罵。許晏清坐在原位，沒有回頭。</p>
+<p>「先予一個人講。」黃金龍說，「金水仔的後生。你們攏看伊大漢的。」</p>
+<p>林守正從後面走到前面。</p>
+<p>他走過走道的時候，聽到有人在小聲講話。入侵人家電腦的那個。替女總裁頂罪的那個。金水仔的後生，可憐喔，給人辭頭路。</p>
+<p>他走到前面，黃金龍把麥克風交給他。他沒有接，站在原地，用自己的聲音講。</p>
+<p>「我叫林守正。我爸是林金水，三號車床做了三十年。」他說，「我今天不是來替任何人講話的。我只講我知道的。」</p>
+<p>台下安靜了一點。</p>
+<p>「第一件事。」他說，「她要關廠，這是真的。南屯新廠蓋好以後，大里廠要關，二百四十個人轉調，一百八十個人資遣或優退。她從來沒有說過她不關。」</p>
+<p>有人罵了一句髒話。他等那句話罵完。</p>
+<p>「第二件事。」他說，「二頭家說大里廠不關，這是假的。」</p>
+<p>台下一下子吵起來。有人站起來，有人大聲問他憑什麼。</p>
+<p>他從口袋裡拿出那張鄰房鑑定通知書，舉起來。</p>
+<p>「這張紙是阿嬌姨家的。」他說，「三月有技師公會的人去大里廠後巷，一家一家拍牆壁。起造人是晟遠開發，就是去年買大里廠地的那間公司。工程名稱是集合住宅新建工程。預定拆除舊建物的時間，是明年一月。」</p>
+<p>他把手機舉起來，螢幕上是建管系統的截圖。</p>
+<p>「建照的申請，三月三十日就送到市政府了。」他說，「二頭家四月十五日說暫緩關廠，那時候這份申請已經在市政府審了半個月。」</p>
+<p>活動中心裡安靜得只剩下電風扇的聲音。</p>
+<p>「我不知道二頭家知不知道。」他說，「這件事我不能替他講。我只知道，紙上寫的是明年一月要拆。」</p>
+<p>坐在第二排的阿嬌姨站起來：「我證明！彼兩個少年的有來阮兜拍相片！」</p>
+<p>他把通知書交給黃金龍，走回最後面的牆邊。他沒有看許晏清。</p>
+<p>許晏清站起來的時候，腿有一點軟。</p>
+<p>她在香港站過很多次台。八十個投資人的路演，兩百個股東的併購說明會，她從來沒有腿軟過。可是那些場合她手上都有一台筆電，背後都有一面投影幕，幕上的數字會替她說話。</p>
+<p>今天她手上只有一張紙。</p>
+<p>她走到前面，接過黃金龍手上的麥克風，看著台下。一百多雙眼睛看著她，沒有一雙是友善的。第三排有一個老人家，右手缺了半截指頭。她想起三月游淑貞送來的那份職災報告：一九九八年六月，三號車床，左手食指和中指。</p>
+<p>「我是許晏清。」她說，「我是許振東的女兒。」</p>
+<p>有人在後面冷笑。</p>
+<p>「守正說的第一件事，是真的。」她說，「大里廠要關。我不會跟你們說不關。南屯新廠九月完工，大里廠的機台會在那之後陸續搬過去。這件事是我推的，我現在也還是認為該這樣做。」</p>
+<p>「啊妳是來創啥？」有人喊。</p>
+<p>「我是來跟你們說，我會怎麼關。」她說。</p>
+<p>她把那張紙打開。</p>
+<p>「二百四十個轉調的人，交通補助和宿舍照原來的方案。一百八十個資遣或優退的人，補償金額不變，比法定多出來的那一段，一塊錢都不會少。」她說，「另外，我會加一筆轉訓基金，八千萬。不想退休、也不想去南屯的人，可以進轉訓，學新的機台、學別的技術，轉訓期間薪水照發六個月。」</p>
+<p>台下有人開始交頭接耳。</p>
+<p>「還有一件事。」她說，「員工持股信託現在有 5.9% 的股份，可是董事會裡沒有一個人是你們選的。如果六月十八日我的名單贏了，信託可以推一位董事，坐進董事會，以後大里的事、南屯的事，你們自己有人在裡面講話。」</p>
+<p>黃金龍站在旁邊，看著她。</p>
+<p>「這些我沒有做投影片。」她說，「我寫在這張紙上。」</p>
+<p>她把那張紙放在講台的桌子上，從襯衫口袋裡拿出鋼筆，在紙的最下面簽名。許晏清，三個字，旁邊寫上日期：一一六年五月二日。</p>
+<p>她把簽好的紙交給黃金龍。</p>
+<p>「黃大哥，這張給你。」她說，「如果我做不到，你拿這張紙去任何地方，給任何人看。」</p>
+<p>黃金龍接過那張紙，沒有馬上看。他把紙拿在手上，抬頭打量她。</p>
+<p>活動中心裡很安靜。有人在咳嗽，有人把菸蒂在鞋底踩熄。</p>
+<p>「回去考慮。」黃金龍說。</p>
+<p>他把紙摺起來，放進自己上衣的口袋。</p>
+<p>散場的時候已經十點半了。</p>
+<p>人走得很慢，三三兩兩站在廟口講話。有人經過許晏清旁邊，看了她一眼，什麼都沒說就走了；有人停下來，問轉訓是學什麼，她一個一個回答。阿嬌姨走過來，拍了拍林守正的手臂，說：「正仔，你爸若知影，會歡喜。」</p>
+<p>林守正站在活動中心的門口，等許晏清跟最後一個人講完話。</p>
+<p>他的手機響了。</p>
+<p>是晴園長照中心的號碼。這個時間打來，他心裡一沉，接起來。</p>
+<p>「林先生嗎？我是晴園的夜班護理長。」對方的聲音很急，「林伯伯不見了。我們九點半查房的時候他還在床上，十點十分再去看，房間是空的。我們調了監視器，他九點四十二分從一樓的側門走出去，在門口的路口上了一班公車。」</p>
+<p>「哪一班？」</p>
+<p>「往大里的。」護理長說，「我們已經報警了。林先生，對不起……」</p>
+<p>林守正抬起頭。廟口的燈還亮著，許晏清站在活動中心的門口，看著他。</p>
+<p>他想起上禮拜天，父親在晴園的空中花園說的話。明仔載愛早一點去廠裡，三號車的車刀欲換。</p>
+</div>
+<div class="pager">
+<a href="chapter-13.html">← 上一章</a>
+<a href="../index.html">回目錄</a>
+<span class="disabled">下一章尚未刊出</span>
+</div>
+</div>
+<script>
+(function(){
+  var content = document.querySelector('.content');
+  var KEY = 'menjin-zhihou-font-size';
+  var MIN = 16, MAX = 26, STEP = 2, DEF = 18;
+  var size = parseInt(localStorage.getItem(KEY) || String(DEF), 10);
+  if (isNaN(size) || size < MIN || size > MAX) size = DEF;
+  var label = document.getElementById('fontSizeLabel');
+  function applySize(){
+    content.style.fontSize = size + 'px';
+    label.textContent = size + 'px';
+    document.getElementById('fontMinus').disabled = size <= MIN;
+    document.getElementById('fontPlus').disabled = size >= MAX;
+  }
+  document.getElementById('fontMinus').addEventListener('click', function(){
+    size = Math.max(MIN, size - STEP); localStorage.setItem(KEY, String(size)); applySize();
+  });
+  document.getElementById('fontPlus').addEventListener('click', function(){
+    size = Math.min(MAX, size + STEP); localStorage.setItem(KEY, String(size)); applySize();
+  });
+  applySize();
+
+  // ---- read aloud (Web Speech API, uses the device's own Chinese voice) ----
+  var synth = window.speechSynthesis;
+  var playBtn = document.getElementById('playBtn');
+  var stopBtn = document.getElementById('stopBtn');
+  var rateSel = document.getElementById('rateSel');
+  var note = document.getElementById('readNote');
+  if (!synth) {
+    playBtn.disabled = true;
+    note.textContent = '你的瀏覽器不支援朗讀功能，請改用 Chrome、Edge 或 Safari 試試。';
+    return;
+  }
+  var paras = Array.prototype.slice.call(content.querySelectorAll('p'));
+  var idx = 0, playing = false, paused = false;
+  function pickVoice(){
+    var vs = synth.getVoices();
+    function norm(v){ return (v.lang || '').toLowerCase().replace('_', '-'); }
+    return vs.find(function(v){ return norm(v).indexOf('zh-tw') === 0; })
+        || vs.find(function(v){ return norm(v).indexOf('zh-hk') === 0; })
+        || vs.find(function(v){ return norm(v).indexOf('zh') === 0; })
+        || null;
+  }
+  function mark(i, on){ if (paras[i]) paras[i].classList.toggle('reading', !!on); }
+  function setUI(){
+    playBtn.textContent = playing ? (paused ? '▶ 繼續' : '⏸ 暫停') : '▶ 朗讀本章';
+    playBtn.classList.toggle('active', playing && !paused);
+    stopBtn.disabled = !playing;
+  }
+  function speak(i){
+    if (!playing) return;
+    if (i >= paras.length) { stopAll(); return; }
+    idx = i;
+    var u = new SpeechSynthesisUtterance(paras[i].textContent);
+    var v = pickVoice(); if (v) u.voice = v;
+    u.lang = 'zh-TW';
+    u.rate = parseFloat(rateSel.value);
+    u.onend = function(){ mark(i, false); if (playing) speak(i + 1); };
+    u.onerror = function(){ mark(i, false); if (playing) speak(i + 1); };
+    mark(i, true);
+    synth.speak(u);
+  }
+  function stopAll(){
+    playing = false; paused = false;
+    synth.cancel();
+    paras.forEach(function(p){ p.classList.remove('reading'); });
+    idx = 0; setUI();
+  }
+  playBtn.addEventListener('click', function(){
+    if (!playing) {
+      playing = true; paused = false;
+      if (synth.paused) synth.resume();
+      setUI(); speak(idx);
+    } else if (!paused) {
+      paused = true; synth.pause(); setUI();
+    } else {
+      paused = false; synth.resume(); setUI();
+    }
+  });
+  stopBtn.addEventListener('click', stopAll);
+  rateSel.addEventListener('change', function(){
+    if (playing) { var cur = idx; synth.cancel(); paras.forEach(function(p){ p.classList.remove('reading'); }); speak(cur); }
+  });
+  if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', function(){});
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<footer><div class="wrap">《{TITLE}》作者：{AUTHOR}｜本書所有公司、機構、地名與人物均為虛構，如有雷同純屬巧合。</div></footer>
+
+</body>
+</html>
