@@ -86,6 +86,7 @@ border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 .content p.reading{background:rgba(212,162,78,.14);border-radius:4px}
 @media(max-width:640px){.hero-text h1{font-size:34px}.cover{width:190px}.content{font-size:17px}
 .chapter .desc{display:none}}
+.gc-count{color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@ border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 <div class="chapter-head">
 <div class="kicker">第 15 章 / 全 20 章 · 已完結</div>
 <h1>老車床</h1>
-<div class="meta">約 5,970 字 · 作者：資深年輕男孩</div>
+<div class="meta">約 5,970 字 · 作者：資深年輕男孩 · 本章瀏覽 <span class="gc-count" data-gc-code="balanceyeh-menjin-zhihou" data-gc-path="/menjin-zhihou/chapters/chapter-15.html">—</span> 次</div>
 </div>
 <div class="reader-tools">
 <div class="tool-group">
@@ -414,7 +415,28 @@ border:1px solid var(--line);border-radius:6px;padding:5px 8px}
   window.addEventListener('beforeunload', function(){ synth.cancel(); });
 })();
 </script>
-<footer><div class="wrap">《門禁之後》作者：資深年輕男孩｜本書所有公司、機構、地名與人物均為虛構，如有雷同純屬巧合。</div></footer>
+<script>
+(function(){
+  function fillCount(code, path, el){
+    var r = new XMLHttpRequest();
+    r.addEventListener('load', function(){
+      try { el.textContent = JSON.parse(this.responseText).count; }
+      catch (e) { el.textContent = '—'; }
+    });
+    r.addEventListener('error', function(){ el.textContent = '—'; });
+    r.open('GET', 'https://' + code + '.goatcounter.com/counter/' + encodeURIComponent(path) + '.json');
+    r.send();
+  }
+  var els = document.querySelectorAll('[data-gc-code]');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var path = el.getAttribute('data-gc-path') || (el.hasAttribute('data-gc-total') ? 'TOTAL' : location.pathname);
+    fillCount(el.getAttribute('data-gc-code'), path, el);
+  }
+})();
+</script>
+<footer><div class="wrap">《{TITLE}》作者：{AUTHOR}｜本書所有公司、機構、地名與人物均為虛構，如有雷同純屬巧合。</div></footer>
 
+<script data-goatcounter="https://balanceyeh-menjin-zhihou.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
